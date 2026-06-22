@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XCaliber Productions — AI Filmmaker</title>
+<meta name="description" content="XCaliber Productions — AI filmmaker and animation director. Script to final cut: original anime-fantasy series, branded films, and viral formats.">
+<meta property="og:title" content="XCaliber Productions — AI Filmmaker">
+<meta property="og:description" content="Script to final cut. Original anime-fantasy series, branded films, viral formats.">
+<meta property="og:image" content="assets/posters/eldoron-vs-grom.jpg">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b0b0d; --bg2:#101015; --surface:#15151b; --border:#23232c;
+    --text:#ececf1; --muted:#9a9aab; --faint:#6b6b7a;
+    --gold:#e3a857; --gold-soft:rgba(227,168,87,.14); --gold-line:rgba(227,168,87,.35);
+    --max:1180px;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img,video{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+  .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h2.section-title{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.5px;margin:.4rem 0 2.2rem}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;width:100%;z-index:50;backdrop-filter:blur(16px);background:rgba(11,11,13,.72);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:var(--max);margin:0 auto;padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;letter-spacing:.18em;font-size:1.05rem}
+  .logo b{color:var(--gold)}
+  .nav-links{display:flex;gap:1.8rem;align-items:center}
+  .nav-links a{color:var(--muted);font-size:.92rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{padding:.5rem 1.1rem;border:1px solid var(--gold-line);border-radius:8px;color:var(--gold)!important;font-weight:600}
+  .nav-cta:hover{background:var(--gold-soft)}
+  @media(max-width:680px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+  .hero video,.hero .hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .hero-poster{background-size:cover;background-position:center 30%}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.55) 0%,rgba(11,11,13,.35) 35%,rgba(11,11,13,.82) 100%);z-index:1;transition:opacity .5s}
+  .hero.playing::after,.hero.playing .hero-content{opacity:0;pointer-events:none}
+  .hero-content{position:relative;z-index:2;width:100%;transition:opacity .4s}
+  .hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(3rem,9vw,6.2rem);line-height:.98;letter-spacing:-2px;margin:.6rem 0 1rem}
+  .hero .tagline{font-size:clamp(1.05rem,2.4vw,1.5rem);color:#d8d8e2;max-width:30ch;margin-bottom:1.8rem}
+  .stats{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+  .chip{font-size:.82rem;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--border);padding:.4rem .85rem;border-radius:999px;backdrop-filter:blur(4px)}
+  .chip b{color:var(--gold)}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.5rem;border-radius:11px;font-weight:600;font-size:1rem;cursor:pointer;border:1px solid transparent;transition:transform .15s,background .2s,border-color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--gold);color:#1a1306}
+  .btn-primary:hover{background:#efb869}
+  .btn-ghost{border-color:var(--border);background:rgba(255,255,255,.04);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--gold-line)}
+  .play-glyph{width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #1a1306;margin-left:1px}
+
+  /* SECTIONS */
+  section{padding:5.5rem 0;border-top:1px solid var(--border)}
+  .lead{color:var(--muted);max-width:60ch;margin-top:-1.4rem;margin-bottom:2.6rem;font-size:1.05rem}
+
+  /* WORK GRID */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .clip{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#000;aspect-ratio:16/9}
+  .clip video{width:100%;height:100%;object-fit:cover}
+  .clip .badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .3s;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+  .clip .badge .ring{width:62px;height:62px;border-radius:50%;background:rgba(11,11,13,.55);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);transition:transform .2s,background .2s}
+  .clip .badge:hover .ring{transform:scale(1.08);background:var(--gold)}
+  .clip .badge:hover .ring .play-glyph{border-left-color:#1a1306}
+  .clip .badge .ring .play-glyph{border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+  .clip.playing .badge{opacity:0;pointer-events:none}
+  .clip .cap{position:absolute;left:0;bottom:0;width:100%;padding:1.1rem 1.2rem .9rem;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);pointer-events:none;transition:opacity .3s}
+  .clip.playing .cap{opacity:0}
+  .clip .cap .t{font-weight:700;font-size:1.02rem}
+  .clip .cap .s{font-size:.84rem;color:var(--muted)}
+  .clip .tag{position:absolute;top:.8rem;left:.8rem;z-index:3;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--gold);background:rgba(11,11,13,.7);border:1px solid var(--gold-line);padding:.28rem .6rem;border-radius:6px}
+
+  /* X feature */
+  .feature{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;margin-bottom:3rem;background:linear-gradient(135deg,var(--bg2),var(--surface));border:1px solid var(--border);border-radius:16px;padding:2rem;overflow:hidden}
+  @media(max-width:820px){.feature{grid-template-columns:1fr}}
+  .feature .big-stat{font-family:'Fraunces',Georgia,serif;font-size:clamp(3.2rem,7vw,5rem);font-weight:600;color:var(--gold);line-height:1}
+  .feature p{color:var(--muted);margin:.8rem 0 1.4rem;max-width:42ch}
+  .tw-holder{min-height:120px}
+  .tw-fallback{display:block;border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.3rem;background:var(--bg);color:var(--muted);font-size:.95rem}
+  .tw-fallback b{color:var(--text)}
+
+  /* PIPELINE */
+  .pipe{display:flex;flex-wrap:wrap;gap:.7rem}
+  .pipe .step{flex:1 1 150px;border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;background:var(--surface)}
+  .pipe .step .n{font-size:.75rem;color:var(--gold);font-weight:700;letter-spacing:.1em}
+  .pipe .step .h{font-weight:600;margin-top:.25rem}
+  .pipe .step .d{font-size:.85rem;color:var(--muted);margin-top:.2rem}
+
+  /* TOOLS */
+  .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  @media(max-width:680px){.tools{grid-template-columns:1fr}}
+  .toolcard{border:1px solid var(--border);border-radius:12px;padding:1.4rem;background:var(--surface)}
+  .toolcard h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem;font-weight:600}
+  .toolcard .tags{display:flex;flex-wrap:wrap;gap:.5rem}
+  .toolcard .tags span{font-size:.9rem;border:1px solid var(--gold-line);color:var(--text);background:var(--gold-soft);padding:.35rem .75rem;border-radius:8px}
+
+  /* ABOUT */
+  .about p{font-size:1.18rem;color:#d6d6e0;max-width:60ch;margin-bottom:1.1rem}
+  .about p:last-child{color:var(--muted);font-size:1.05rem}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:3.5rem 0 4rem;text-align:center}
+  footer .ft-mail{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;color:var(--text)}
+  footer .ft-mail:hover{color:var(--gold)}
+  footer .ft-links{display:flex;gap:1.6rem;justify-content:center;margin-top:1.4rem;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
+  footer .ft-links a:hover{color:var(--gold)}
+  footer .ft-loc{margin-top:1.6rem;color:var(--faint);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="logo">X<b>CALIBER</b></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#tools">Tools</a>
+      <a href="mailto:xcaliberx000@gmail.com" class="nav-cta">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <video id="heroVideo" preload="none" poster="assets/posters/hero.jpg" playsinline>
+    <source src="assets/clips/ascendant-trailer.mp4" type="video/mp4">
+  </video>
+  <div class="wrap hero-content">
+    <span class="eyebrow">AI Filmmaker · Animation Director</span>
+    <h1>XCaliber Productions</h1>
+    <p class="tagline">I take a story from the blank page to the final cut.</p>
+    <div class="stats">
+      <span class="chip"><b>260K+</b> views on a single piece</span>
+      <span class="chip">Original anime-fantasy series</span>
+      <span class="chip">Script-to-screen pipeline</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn btn-primary" id="playTrailer"><span class="play-glyph"></span> Watch the trailer</button>
+      <a class="btn btn-ghost" href="#work">See the work</a>
+      <a class="btn btn-ghost" href="https://x.com/XCaliber" target="_blank" rel="noopener">X · @XCaliber</a>
+    </div>
+  </div>
+</header>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <span class="eyebrow">Selected work</span>
+    <h2 class="section-title">Written, directed, generated, and cut by me.</h2>
+
+    <!-- Featured: the 260K piece on X -->
+    <div class="feature">
+      <div>
+        <div class="big-stat">260K+</div>
+        <p>views on a single animation, posted from my own account on X. Most of what I put up clears a few thousand.</p>
+        <a class="btn btn-primary" href="https://x.com/XCaliber/status/2010791742447177877" target="_blank" rel="noopener"><span class="play-glyph"></span> Watch it on X</a>
+      </div>
+      <div class="tw-holder">
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
+          <a href="https://twitter.com/XCaliber/status/2010791742447177877"></a>
+        </blockquote>
+        <a class="tw-fallback" href="https://x.com/XCaliber/status/2010791742447177877" target="_blank" rel="noopener">
+          <b>@XCaliber on X</b> — the 260K-view animation. Tap to watch →
+        </a>
+      </div>
+    </div>
+
+    <!-- Clip grid -->
+    <div class="grid">
+      <figure class="clip" data-clip>
+        <span class="tag">Anime battle</span>
+        <video preload="none" poster="assets/posters/eldoron-vs-grom.jpg" playsinline><source src="assets/clips/eldoron-vs-grom.mp4" type="video/mp4"></video>
+        <div class="badge"><div class="ring"><span class="play-glyph"></span></div></div>
+        <figcaption class="cap"><div class="t">Eldoron vs. Grom</div><div class="s">Epic anime fantasy battle · from <i>Ascendant</i></div></figcaption>
+      </figure>
+
+      <figure class="clip" data-clip>
+        <span class="tag">Music video</span>
+        <video preload="none" poster="assets/posters/maid-in-hood-amv.jpg" playsinline><source src="assets/clips/maid-in-hood-amv.mp4" type="video/mp4"></video>
+        <div class="badge"><div class="ring"><span class="play-glyph"></span></div></div>
+        <figcaption class="cap"><div class="t">Maid in Hood</div><div class="s">Anime music video · original track in Suno</div></figcaption>
+      </figure>
+
+      <figure class="clip" data-clip>
+        <span class="tag">Title sequence</span>
+        <video preload="none" poster="assets/posters/ascendant-intro.jpg" playsinline><source src="assets/clips/ascendant-intro.mp4" type="video/mp4"></video>
+        <div class="badge"><div class="ring"><span class="play-glyph"></span></div></div>
+        <figcaption class="cap"><div class="t">Ascendant — Intro</div><div class="s">Cold-open title sequence for the series</div></figcaption>
+      </figure>
+
+      <figure class="clip" data-clip>
+        <span class="tag">Trailer</span>
+        <video preload="none" poster="assets/posters/ascendant-trailer.jpg" playsinline><source src="assets/clips/ascendant-trailer.mp4" type="video/mp4"></video>
+        <div class="badge"><div class="ring"><span class="play-glyph"></span></div></div>
+        <figcaption class="cap"><div class="t">Ascendant — Trailer</div><div class="s">Two-minute trailer for the original series</div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <span class="eyebrow">How it gets made</span>
+    <h2 class="section-title">One pair of hands, every stage.</h2>
+    <p class="lead">I'm not a prompt engineer who lucked into a good clip. I run the whole chain, and I cut for film — fixing camera drift, timing, and eyelines so a scene holds together instead of reading as raw output.</p>
+    <div class="pipe">
+      <div class="step"><div class="n">01</div><div class="h">Script</div><div class="d">Story, beats, dialogue</div></div>
+      <div class="step"><div class="n">02</div><div class="h">Direction</div><div class="d">Tone, casting, world</div></div>
+      <div class="step"><div class="n">03</div><div class="h">Photography</div><div class="d">Shot design, framing, light</div></div>
+      <div class="step"><div class="n">04</div><div class="h">Generation</div><div class="d">Image + video, character-consistent</div></div>
+      <div class="step"><div class="n">05</div><div class="h">Edit</div><div class="d">Pacing, continuity, grade</div></div>
+      <div class="step"><div class="n">06</div><div class="h">Sound</div><div class="d">Score, voice, mix</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <span class="eyebrow">Toolkit</span>
+    <h2 class="section-title">What I build with.</h2>
+    <div class="tools">
+      <div class="toolcard"><h3>Video generation</h3><div class="tags"><span>Seedance 2.0</span><span>Veo 3</span><span>Sora 2</span><span>Jimeng</span></div></div>
+      <div class="toolcard"><h3>Image &amp; character design</h3><div class="tags"><span>GPT Image</span><span>Midjourney</span><span>Flux</span></div></div>
+      <div class="toolcard"><h3>Editing &amp; finishing</h3><div class="tags"><span>Adobe Premiere Pro</span><span>FFmpeg</span><span>CapCut</span></div></div>
+      <div class="toolcard"><h3>Music &amp; sound</h3><div class="tags"><span>Suno</span><span>ElevenLabs</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="wrap">
+    <span class="eyebrow">About</span>
+    <h2 class="section-title">XCaliber Productions</h2>
+    <p>I'm a self-taught filmmaker who moved into AI to make the fantasy and anime work that used to need a studio and a year. I write it, direct it, generate it, cut it, and score it.</p>
+    <p>I'm building <i>Ascendant</i>, an original series set in the world of Niverra, and I built runtitan.io so the script-to-screen process runs the way I want it to. I'm also a JD, which mostly means I can hold a story together under pressure and hit a deadline.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Let's make something</span><br><br>
+    <a class="ft-mail" href="mailto:xcaliberx000@gmail.com">xcaliberx000@gmail.com</a>
+    <div class="ft-links">
+      <a href="https://x.com/XCaliber" target="_blank" rel="noopener">X · @XCaliber</a>
+      <a href="https://runtitan.io" target="_blank" rel="noopener">runtitan.io</a>
+    </div>
+    <div class="ft-loc">Los Angeles &amp; Ventura County, CA · Available full-time</div>
+  </div>
+</footer>
+
+<script>
+  // Hero trailer: click to play, fade out the overlay/copy
+  (function(){
+    var hero=document.getElementById('top'),v=document.getElementById('heroVideo'),btn=document.getElementById('playTrailer');
+    if(btn){btn.addEventListener('click',function(){v.controls=true;hero.classList.add('playing');v.play();});}
+    if(v){v.addEventListener('pause',function(){if(v.currentTime<0.1||v.ended)hero.classList.remove('playing');});}
+  })();
+  // Clip cards: click to load + play, hide badge/caption
+  document.querySelectorAll('[data-clip]').forEach(function(fig){
+    var v=fig.querySelector('video'),badge=fig.querySelector('.badge');
+    badge.addEventListener('click',function(){v.controls=true;fig.classList.add('playing');v.play();});
+    v.addEventListener('pause',function(){if(v.currentTime<0.1||v.ended)fig.classList.remove('playing');});
+  });
+  // X widget: hide text fallback once the embed renders
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      if(document.querySelector('.twitter-tweet-rendered')){
+        var f=document.querySelector('.tw-fallback'); if(f)f.style.display='none';
+      }
+    },2500);
+  });
+</script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</body>
+</html>
