@@ -66,8 +66,9 @@
   .lead{color:var(--muted);max-width:60ch;margin-top:-1.4rem;margin-bottom:2.6rem;font-size:1.05rem}
 
   /* WORK GRID */
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
   .clip{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#000;aspect-ratio:16/9}
   .clip video{width:100%;height:100%;object-fit:cover}
   .clip .badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .3s;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
@@ -135,8 +136,8 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <video id="heroVideo" preload="none" poster="assets/posters/hero.jpg" playsinline>
-    <source src="assets/clips/ascendant-trailer.mp4" type="video/mp4">
+  <video id="heroVideo" preload="none" poster="assets/posters/eldoron-vs-grom.jpg" playsinline>
+    <source src="assets/clips/eldoron-vs-grom.mp4" type="video/mp4">
   </video>
   <div class="wrap hero-content">
     <span class="eyebrow">AI Filmmaker · Animation Director</span>
@@ -148,7 +149,7 @@
       <span class="chip">Script-to-screen pipeline</span>
     </div>
     <div class="hero-btns">
-      <button class="btn btn-primary" id="playTrailer"><span class="play-glyph"></span> Watch the trailer</button>
+      <button class="btn btn-primary" id="playHero"><span class="play-glyph"></span> Watch the animation</button>
       <a class="btn btn-ghost" href="#work">See the work</a>
       <a class="btn btn-ghost" href="https://x.com/XCaliber" target="_blank" rel="noopener">X · @XCaliber</a>
     </div>
@@ -180,13 +181,6 @@
 
     <!-- Clip grid -->
     <div class="grid">
-      <figure class="clip" data-clip>
-        <span class="tag">Anime battle</span>
-        <video preload="none" poster="assets/posters/eldoron-vs-grom.jpg" playsinline><source src="assets/clips/eldoron-vs-grom.mp4" type="video/mp4"></video>
-        <div class="badge"><div class="ring"><span class="play-glyph"></span></div></div>
-        <figcaption class="cap"><div class="t">Eldoron vs. Grom</div><div class="s">Epic anime fantasy battle · from <i>Ascendant</i></div></figcaption>
-      </figure>
-
       <figure class="clip" data-clip>
         <span class="tag">Music video</span>
         <video preload="none" poster="assets/posters/maid-in-hood-amv.jpg" playsinline><source src="assets/clips/maid-in-hood-amv.mp4" type="video/mp4"></video>
@@ -268,7 +262,7 @@
 <script>
   // Hero trailer: click to play, fade out the overlay/copy
   (function(){
-    var hero=document.getElementById('top'),v=document.getElementById('heroVideo'),btn=document.getElementById('playTrailer');
+    var hero=document.getElementById('top'),v=document.getElementById('heroVideo'),btn=document.getElementById('playHero');
     if(btn){btn.addEventListener('click',function(){v.controls=true;hero.classList.add('playing');v.play();});}
     if(v){v.addEventListener('pause',function(){if(v.currentTime<0.1||v.ended)hero.classList.remove('playing');});}
   })();
