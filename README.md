@@ -1,12 +1,12 @@
 # XCaliber — AI Filmmaker Portfolio
 
-Single self-contained page (`index.html`) plus `assets/` (4 web-optimized clips + posters).
+Single self-contained page (`index.html`) plus `assets/` (6 web-optimized clips + posters).
 No build step, no dependencies. Works opened directly or hosted.
 
 ## Files
 - `index.html` — the page
-- `assets/clips/*.mp4` — web versions of your 4 picks (lazy-load on click)
-- `assets/posters/*.jpg` — thumbnails (the page loads only these up front, ~0.5 MB total)
+- `assets/clips/*.mp4` — web versions of your 6 picks (lazy-load on click)
+- `assets/posters/*.jpg` — thumbnails (the page loads only these up front, under 1 MB total)
 - `resume/` — the resume source, the docx/pdf build scripts
 
 ## Preview locally
@@ -40,5 +40,5 @@ Then deploy runtitan-site as you normally do. It will live at `runtitan.io/portf
 2. In `index.html`, find the matching `<figure class="clip">` (or the hero `<video>`) and update the `poster=` and `<source src=>` paths + the caption.
 
 ## Notes
-- The 260K X post is embedded live via X's widget; a text link shows if the widget is blocked.
-- Clips are 1080p H.264 (~14–28 MB each) and only load when clicked, so the page opens fast.
+- The Black Market plays on the page. The 200K+ view count links to the original X post.
+- Black Market, The Quarry and A Dying King use 720p H.264 at 24 fps with the original AAC audio. All videos load on demand.

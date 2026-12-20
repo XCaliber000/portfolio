@@ -45,6 +45,7 @@
   .hero video,.hero .hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .hero .hero-poster{background-size:cover;background-position:center 30%}
   .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.55) 0%,rgba(11,11,13,.35) 35%,rgba(11,11,13,.82) 100%);z-index:1;transition:opacity .5s}
+  .hero.playing video{object-fit:contain;background:#000}
   .hero.playing::after,.hero.playing .hero-content{opacity:0;pointer-events:none}
   .hero-content{position:relative;z-index:2;width:100%;transition:opacity .4s}
   .hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(3rem,9vw,6.2rem);line-height:.98;letter-spacing:-2px;margin:.6rem 0 1rem}
@@ -66,12 +67,13 @@
   .lead{color:var(--muted);max-width:60ch;margin-top:-1.4rem;margin-bottom:2.6rem;font-size:1.05rem}
 
   /* WORK GRID */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
   @media(max-width:620px){.grid{grid-template-columns:1fr}}
   .clip{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#000;aspect-ratio:16/9}
   .clip video{width:100%;height:100%;object-fit:cover}
-  .clip .badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .3s;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+  .clip.playing .tag{display:none}
+  .clip .badge:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+  .clip .badge{position:absolute;width:100%;height:100%;border:0;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .3s;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
   .clip .badge .ring{width:62px;height:62px;border-radius:50%;background:rgba(11,11,13,.55);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);transition:transform .2s,background .2s}
   .clip .badge:hover .ring{transform:scale(1.08);background:var(--gold)}
   .clip .badge:hover .ring .play-glyph{border-left-color:#1a1306}
@@ -85,12 +87,16 @@
 
   /* X feature */
   .feature{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;margin-bottom:3rem;background:linear-gradient(135deg,var(--bg2),var(--surface));border:1px solid var(--border);border-radius:16px;padding:2rem;overflow:hidden}
-  @media(max-width:820px){.feature{grid-template-columns:1fr}}
+  @media(max-width:820px){.feature{grid-template-columns:minmax(0,1fr);padding:1rem;gap:1.25rem}}
   .feature .big-stat{font-family:'Fraunces',Georgia,serif;font-size:clamp(3.2rem,7vw,5rem);font-weight:600;color:var(--gold);line-height:1}
   .feature p{color:var(--muted);margin:.8rem 0 1.4rem;max-width:42ch}
-  .tw-holder{min-height:120px}
-  .tw-fallback{display:block;border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.3rem;background:var(--bg);color:var(--muted);font-size:.95rem}
-  .tw-fallback b{color:var(--text)}
+  .feature h3{margin-top:.85rem;font-size:1.35rem}
+  @media(max-width:480px){
+    .clip .badge .ring{width:46px;height:46px}
+    .clip .cap{padding:.45rem .75rem}
+    .clip .cap .s{display:none}
+    .clip .tag{top:.45rem;left:.55rem;font-size:.65rem}
+  }
 
   /* PIPELINE */
   .pipe{display:flex;flex-wrap:wrap;gap:.7rem}
@@ -146,12 +152,12 @@
     <h1>XCaliber Productions</h1>
     <p class="tagline">I take a story from the blank page to the final cut.</p>
     <div class="stats">
-      <span class="chip"><b>260K+</b> views on a single piece</span>
+      <span class="chip"><b>200K+</b> views on X · The Black Market</span>
       <span class="chip">Original anime-fantasy series</span>
       <span class="chip">Script-to-screen pipeline</span>
     </div>
     <div class="hero-btns">
-      <button class="btn btn-primary" id="playHero"><span class="play-glyph"></span> Watch the animation</button>
+      <button class="btn btn-primary" id="playHero"><span class="play-glyph"></span> Watch Eldoron vs. Grom</button>
       <a class="btn btn-ghost" href="#work">See the work</a>
       <a class="btn btn-ghost" href="https://x.com/XCaliber" target="_blank" rel="noopener">X · @XCaliber</a>
     </div>
@@ -164,44 +170,47 @@
     <span class="eyebrow">Selected work</span>
     <h2 class="section-title">Written, directed, generated, and cut by me.</h2>
 
-    <!-- Featured: the 260K piece on X -->
     <div class="feature">
       <div>
-        <div class="big-stat">260K+</div>
-        <p>views on a single animation, posted from my own account on X. Most of what I put up clears a few thousand.</p>
-        <a class="btn btn-primary" href="https://x.com/XCaliber/status/2010791742447177877" target="_blank" rel="noopener"><span class="play-glyph"></span> Watch it on X</a>
+        <div class="big-stat">200K+</div>
+        <span class="eyebrow">Views on X</span>
+        <h3>Ascendant — The Black Market</h3>
+        <p>When a merchant hurts a cheetah cub, Leon steps in.</p>
+        <a class="btn btn-primary" href="https://x.com/XCaliber/status/2118477319086223420" target="_blank" rel="noopener">View the original post on X ↗</a>
       </div>
-      <div class="tw-holder">
-        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
-          <a href="https://twitter.com/XCaliber/status/2010791742447177877"></a>
-        </blockquote>
-        <a class="tw-fallback" href="https://x.com/XCaliber/status/2010791742447177877" target="_blank" rel="noopener">
-          <b>@XCaliber on X</b> — the 260K-view animation. Tap to watch →
-        </a>
-      </div>
+      <figure class="clip" data-clip>
+        <video preload="none" poster="assets/posters/black-market.jpg" aria-label="Ascendant — The Black Market" playsinline><source src="assets/clips/black-market.mp4" type="video/mp4"></video>
+        <button class="badge" aria-label="Play Ascendant — The Black Market"><span class="ring"><span class="play-glyph"></span></span></button>
+      </figure>
     </div>
 
-    <!-- Clip grid -->
     <div class="grid">
       <figure class="clip" data-clip>
+        <span class="tag">Action</span>
+        <video preload="none" poster="assets/posters/quarry.jpg" aria-label="Ascendant — The Quarry" playsinline><source src="assets/clips/quarry.mp4" type="video/mp4"></video>
+        <button class="badge" aria-label="Play Ascendant — The Quarry"><span class="ring"><span class="play-glyph"></span></span></button>
+        <figcaption class="cap"><div class="t">Ascendant — The Quarry</div><div class="s">A dragon corners Leon and his friends underground.</div></figcaption>
+      </figure>
+
+      <figure class="clip" data-clip>
+        <span class="tag">Drama</span>
+        <video preload="none" poster="assets/posters/dying-king.jpg" aria-label="Ascendant — A Dying King" playsinline><source src="assets/clips/dying-king.mp4" type="video/mp4"></video>
+        <button class="badge" aria-label="Play Ascendant — A Dying King"><span class="ring"><span class="play-glyph"></span></span></button>
+        <figcaption class="cap"><div class="t">Ascendant — A Dying King</div><div class="s">With his city in flames, a king chooses his heir.</div></figcaption>
+      </figure>
+
+      <figure class="clip" data-clip>
         <span class="tag">Music video</span>
-        <video preload="none" poster="assets/posters/maid-in-hood-amv.jpg" playsinline><source src="assets/clips/maid-in-hood-amv.mp4" type="video/mp4"></video>
-        <div class="badge"><div class="ring"><span class="play-glyph"></span></div></div>
+        <video preload="none" poster="assets/posters/maid-in-hood-amv.jpg" aria-label="Maid in Hood" playsinline><source src="assets/clips/maid-in-hood-amv.mp4" type="video/mp4"></video>
+        <button class="badge" aria-label="Play Maid in Hood"><span class="ring"><span class="play-glyph"></span></span></button>
         <figcaption class="cap"><div class="t">Maid in Hood</div><div class="s">Anime music video · original track in Suno</div></figcaption>
       </figure>
 
       <figure class="clip" data-clip>
         <span class="tag">Title sequence</span>
-        <video preload="none" poster="assets/posters/ascendant-intro.jpg" playsinline><source src="assets/clips/ascendant-intro.mp4" type="video/mp4"></video>
-        <div class="badge"><div class="ring"><span class="play-glyph"></span></div></div>
+        <video preload="none" poster="assets/posters/ascendant-intro.jpg" aria-label="Ascendant — Intro" playsinline><source src="assets/clips/ascendant-intro.mp4" type="video/mp4"></video>
+        <button class="badge" aria-label="Play Ascendant — Intro"><span class="ring"><span class="play-glyph"></span></span></button>
         <figcaption class="cap"><div class="t">Ascendant — Intro</div><div class="s">Cold-open title sequence for the series</div></figcaption>
-      </figure>
-
-      <figure class="clip" data-clip>
-        <span class="tag">Trailer</span>
-        <video preload="none" poster="assets/posters/ascendant-trailer.jpg" playsinline><source src="assets/clips/ascendant-trailer.mp4" type="video/mp4"></video>
-        <div class="badge"><div class="ring"><span class="play-glyph"></span></div></div>
-        <figcaption class="cap"><div class="t">Ascendant — Trailer</div><div class="s">Two-minute trailer for the original series</div></figcaption>
       </figure>
     </div>
   </div>
@@ -263,27 +272,28 @@
 </footer>
 
 <script>
-  // Hero trailer: click to play, fade out the overlay/copy
-  (function(){
-    var hero=document.getElementById('top'),v=document.getElementById('heroVideo'),btn=document.getElementById('playHero');
-    if(btn){btn.addEventListener('click',function(){v.controls=true;hero.classList.add('playing');v.play();});}
-    if(v){v.addEventListener('pause',function(){if(v.currentTime<0.1||v.ended)hero.classList.remove('playing');});}
-  })();
-  // Clip cards: click to load + play, hide badge/caption
-  document.querySelectorAll('[data-clip]').forEach(function(fig){
-    var v=fig.querySelector('video'),badge=fig.querySelector('.badge');
-    badge.addEventListener('click',function(){v.controls=true;fig.classList.add('playing');v.play();});
-    v.addEventListener('pause',function(){if(v.currentTime<0.1||v.ended)fig.classList.remove('playing');});
-  });
-  // X widget: hide text fallback once the embed renders
-  window.addEventListener('load',function(){
-    setTimeout(function(){
-      if(document.querySelector('.twitter-tweet-rendered')){
-        var f=document.querySelector('.tw-fallback'); if(f)f.style.display='none';
-      }
-    },2500);
+  // Play one film at a time and restore its cover when it finishes.
+  document.querySelectorAll('#top, [data-clip]').forEach(function(panel){
+    var video=panel.querySelector('video'), button=panel.querySelector('button');
+    function reset(){
+      panel.classList.remove('playing');
+      button.disabled=false;
+      video.controls=false;
+      video.load();
+    }
+    button.addEventListener('click',function(){
+      video.controls=true;
+      panel.classList.add('playing');
+      button.disabled=true;
+      video.play().catch(function(){reset();});
+    });
+    video.addEventListener('play',function(){
+      document.querySelectorAll('video').forEach(function(other){
+        if(other!==video)other.pause();
+      });
+    });
+    video.addEventListener('ended',reset);
   });
 </script>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>
